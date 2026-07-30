@@ -21,6 +21,7 @@ set $menu rofi # ./rofi.sh
 smart_borders on
 
 ### Output configuration
+
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 output * bg `find ~/wallpapers/ -type f | shuf -n 1` fill
@@ -65,13 +66,6 @@ input type:keyboard {
 }
 
 bindsym $mod+shift+space input type:keyboard xkb_switch_layout next
-
-#dark mode stuff
-exec_always {
-    export GTK_THEME="Adwaita:dark"
-    /home/mirelois/.config/sway/set_darkmode.sh
-
-}
 
 #
 # You can also configure each device individually.
@@ -190,7 +184,7 @@ exec_always {
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    bindsym $mod+Shift+bar splith
+    bindsym $mod+Shift+backslash splith
     bindsym $mod+Shift+minus splitv
 
     # exec_always --no-startup-id /home/mirelois/.config/sway/i3-master-layout/i3-master-layout.py
@@ -262,6 +256,7 @@ bindsym --locked Ctrl+XF86AudioLowerVolume exec pactl set-source-volume \@DEFAUL
 bindsym --locked Ctrl+XF86AudioRaiseVolume exec pactl set-source-volume \@DEFAULT_SOURCE@ +1%
 
 bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+bindsym --locked Ctrl+XF86AudioMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
 # mic button in keyboard
 bindsym --locked Super+c exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
@@ -276,6 +271,9 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
 bindsym XF86Launch6 input type:keyboard xkb_switch_layout next
+bindsym XF86Launch7 exec $HOME/.config/rofi/powermenu.sh
+
+
 
 # Special key to take a screenshot with grim
 bindsym Print exec /home/mirelois/.config/sway/screen_shot.sh
@@ -306,13 +304,14 @@ for_window {
     [app_id="zotero"] move window to workspace 4, focus
     [app_id="dolphin"] move window to workspace 4, focus
 
-    [class="discord"] move window to workspace 7
-        [app_id="mattermost"] move window to workspace 7, focus
+    [app_id="discord"] move window to workspace 7
+    [app_id="mattermost"] move window to workspace 7, focus
 
     [class="steam"] move window to workspace 10, focus
-    [class="prismlauncher"] move window to workspace 10, focus
+    [app_id="prismlauncher"] move window to workspace 10, focus
 
     [class="steam_app"] move window to workspace 9, focus
+    [class="Minecraft"] move window to workspace 9, focus
 
     [app_id="Nautilus"] floating enable focus
     [app_id="kdesystemsettings"] floating enable
@@ -324,15 +323,18 @@ for_window {
 }
 
 exec {
-    pactl set-sink-mute @DEFAULT_SINK@ 1;
-    pactl set-source-mute @DEFAULT_SOURCE@ 1;
     #for setting u displays
     #kanshi
     discord
     #for notifications
     dunst
     #polkit for password promts
-    pkttyagent
+    /usr/lib/polkit-kde-authentication-agent-1
+
+    #dark mode stuff
+    /home/mirelois/.config/sway/set_darkmode.sh
+    export GTK_THEME="Breeze-Dark"
+
 }
 
 client.focused #957fb8 #121212 #dcdcdc #957fb8 #957fb8
@@ -356,13 +358,6 @@ client.unfocused #121212 #121212 #dcdcdc #121212 #121212
 #        inactive_workspace #32323200 #32323200 #5c5c5c
 #    }
 #}
-
-exec_always {
-    gsettings set org.gnome.desktop.interface gtk-theme "YOUR_GTK_THEME"
-    gsettings set org.gnome.desktop.interface icon-theme "YOUR_ICON_THEME"
-    gsettings set org.gnome.desktop.interface cursor-theme "YOUR_CURSOR_THEME"
-    gsettings set org.gnome.desktop.interface font-name "Sans 12"
-}
 
 bar {
     swaybar_command waybar
