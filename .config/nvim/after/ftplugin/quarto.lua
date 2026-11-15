@@ -1,5 +1,5 @@
-vim.keymap.set("n", "<C-CR>", ":QuartoSend<CR>")
-vim.keymap.set("n", "<S-CR>", ":QuartoSend<CR>")
+vim.keymap.set("n", "<CR>", ":QuartoSend<CR>")
+-- vim.keymap.set("n", "<S-CR>", ":QuartoSend<CR>")
 
 vim.opt_local.foldmarker = "```{,```"
 

@@ -179,6 +179,9 @@ return {
             { "<leader>qa", ":QuartoSendAbove<CR>" },
             { "<leader>qb", ":QuartoSendBelow<CR>" },
             { "<leader>qq", ":QuartoSendLine<CR>" },
+            {"<C-CR>", ":QuartoSend<CR>"},
+            {"<S-CR>", ":QuartoSend<CR>"},
+
         },
 
         config = function(Specs, opts)
