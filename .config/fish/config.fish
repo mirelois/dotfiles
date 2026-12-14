@@ -12,8 +12,8 @@ function take
     mkdir -p "$argv[1]"; and cd "$argv[1]"
 end
 
-function ntmux
-    tmux new-session -s "$argv[1]"
+function an
+    tmux-sessionizer "$argv[1]"
 end
 
 funcsave --quiet take
